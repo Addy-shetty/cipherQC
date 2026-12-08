@@ -1,0 +1,82 @@
+{
+  "fixture": "javascript",
+  "description": "JavaScript/TypeScript crypto detection tests",
+  "findings": [
+    {
+      "id": "DET-JS-001",
+      "file": "rsa_keygen.js",
+      "line": 5,
+      "algorithm": "RSA",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JS-002",
+      "file": "ecdh_keygen.js",
+      "line": 5,
+      "algorithm": "ECDH",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JS-003",
+      "file": "rsa_sign.js",
+      "line": 5,
+      "algorithm": "RSA",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JS-004",
+      "file": "md5_hash.js",
+      "line": 5,
+      "algorithm": "MD5",
+      "usage": "hash",
+      "layer": "code",
+      "classically_weak": true,
+      "should_find": true
+    },
+    {
+      "id": "DET-JS-005",
+      "file": "webcrypto_ecdsa.js",
+      "line": 3,
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JS-006",
+      "file": "jwt_jose_rs256.js",
+      "line": 5,
+      "algorithm": "RS256",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true,
+      "note": "JWT with RSA signature"
+    },
+    {
+      "id": "DET-JS-007",
+      "file": "jwt_jose_es256.js",
+      "line": 5,
+      "algorithm": "ES256",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true,
+      "note": "JWT with ECDSA signature"
+    },
+    {
+      "id": "DET-JS-008",
+      "file": "jwt_jsonwebtoken.js",
+      "line": 5,
+      "algorithm": "RS256",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true,
+      "note": "JWT with RSA signature (jsonwebtoken lib)"
+    }
+  ]
+}

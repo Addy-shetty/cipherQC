@@ -1,0 +1,86 @@
+{
+  "fixture": "config",
+  "description": "Configuration file crypto detection tests",
+  "findings": [
+    {
+      "id": "DET-CFG-001",
+      "file": "nginx_ecc_only.conf",
+      "line": 10,
+      "algorithm": "secp384r1",
+      "usage": "protocol",
+      "layer": "config",
+      "should_find": true,
+      "note": "ECC-only TLS, no PQC hybrid"
+    },
+    {
+      "id": "DET-CFG-002",
+      "file": "nginx_pqc_hybrid.conf",
+      "line": 10,
+      "algorithm": "X25519MLKEM768",
+      "usage": "protocol",
+      "layer": "config",
+      "should_find": false,
+      "reason": "PQC hybrid configured"
+    },
+    {
+      "id": "DET-CFG-003",
+      "file": "sshd_ecc_only.conf",
+      "line": 7,
+      "algorithm": "curve25519-sha256",
+      "usage": "protocol",
+      "layer": "config",
+      "should_find": true,
+      "note": "ECC-only KEX"
+    },
+    {
+      "id": "DET-CFG-004",
+      "file": "sshd_pqc_hybrid.conf",
+      "line": 7,
+      "algorithm": "mlkem768x25519-sha256",
+      "usage": "protocol",
+      "layer": "config",
+      "should_find": false,
+      "reason": "PQC hybrid KEX configured"
+    },
+    {
+      "id": "DET-CFG-005",
+      "file": "sshd_rsa_host.conf",
+      "line": 8,
+      "algorithm": "ssh-rsa",
+      "usage": "signature",
+      "layer": "config",
+      "should_find": true,
+      "note": "RSA host key"
+    },
+    {
+      "id": "DET-CFG-005b",
+      "file": "sshd_rsa_host.conf",
+      "line": 8,
+      "algorithm": "ssh-ed25519",
+      "usage": "signature",
+      "layer": "config",
+      "should_find": true,
+      "note": "EdDSA host key"
+    },
+    {
+      "id": "DET-CFG-006",
+      "file": "java.security",
+      "line": 4,
+      "algorithm": "secp256r1",
+      "usage": "protocol",
+      "layer": "config",
+      "should_find": true,
+      "note": "ECC-only TLS groups"
+    },
+    {
+      "id": "DET-CFG-007",
+      "file": "terraform_old_policy.tf",
+      "line": 6,
+      "algorithm": "ELBSecurityPolicy-2016-08",
+      "usage": "protocol",
+      "layer": "iac",
+      "should_find": true,
+      "note": "Outdated SSL policy"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 ---
 name: qa-engineer
 description: Writes tests, maintains benchmarks, implements verification
-model: sonnet
 tools:
   - Read
   - Bash

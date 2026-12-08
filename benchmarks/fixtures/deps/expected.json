@@ -1,0 +1,46 @@
+{
+  "fixture": "deps",
+  "description": "Dependency version detection tests",
+  "findings": [
+    {
+      "id": "DET-DEPS-001",
+      "file": "requirements.txt",
+      "line": 3,
+      "dependency": "cryptography",
+      "version": "41.0.0",
+      "layer": "dependency",
+      "should_find": true,
+      "note": "Uses OpenSSL without PQC support"
+    },
+    {
+      "id": "DET-DEPS-002",
+      "file": "pom_old_bc.xml",
+      "line": 13,
+      "dependency": "org.bouncycastle:bcprov-jdk18on",
+      "version": "1.70",
+      "layer": "dependency",
+      "should_find": true,
+      "note": "BouncyCastle version without ML-KEM support"
+    },
+    {
+      "id": "DET-DEPS-003",
+      "file": "go.mod",
+      "line": 4,
+      "dependency": "go",
+      "version": "1.22",
+      "layer": "dependency",
+      "should_find": true,
+      "note": "Go version without crypto/mlkem (needs 1.24+)"
+    },
+    {
+      "id": "DET-DEPS-004",
+      "file": "pom_new_bc.xml",
+      "line": 13,
+      "dependency": "org.bouncycastle:bcprov-jdk18on",
+      "version": "1.78",
+      "layer": "dependency",
+      "should_find": false,
+      "reason": "BouncyCastle 1.78+ has ML-KEM support"
+    }
+  ]
+}

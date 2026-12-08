@@ -1,0 +1,7 @@
+# DET-CFG-006: java.security ECC-only groups (should detect)
+# Example java.security configuration
+
+jdk.tls.namedGroups=secp256r1,secp384r1
+jdk.tls.disabledAlgorithms=SSLv3, RC4, DES, MD5withRSA, DH keySize < 1024
+
+# This configuration uses ECC-only groups, no PQC hybrid

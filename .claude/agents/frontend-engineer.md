@@ -1,7 +1,6 @@
 ---
 name: frontend-engineer
 description: Builds dashboard, landing page, and design system
-model: sonnet
 tools:
   - Read
   - Bash

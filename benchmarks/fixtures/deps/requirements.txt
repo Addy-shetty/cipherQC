@@ -1,0 +1,5 @@
+# DET-DEPS-001: Python requirements with old OpenSSL
+# OpenSSL 3.0.0 does not have ML-KEM support (needs 3.5+)
+cryptography==41.0.0
+pyOpenSSL==23.0.0
+# This pins to OpenSSL 3.0.x which lacks PQC

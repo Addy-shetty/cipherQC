@@ -1,7 +1,6 @@
 ---
 name: architect
 description: Designs system architecture, writes ADRs, defines interfaces
-model: opus
 tools:
   - Read
   - Bash

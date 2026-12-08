@@ -1,0 +1,43 @@
+{
+  "fixture": "go",
+  "description": "Go crypto detection tests",
+  "findings": [
+    {
+      "id": "DET-GO-001",
+      "file": "rsa_keygen.go",
+      "line": 10,
+      "algorithm": "RSA",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-GO-002",
+      "file": "ecdsa_keygen.go",
+      "line": 11,
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-GO-003",
+      "file": "ecdh_keygen.go",
+      "line": 10,
+      "algorithm": "ECDH",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-GO-004",
+      "file": "mlkem_safe.go",
+      "line": 10,
+      "algorithm": "ML-KEM-768",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": false,
+      "reason": "PQC algorithm - quantum safe"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "fixture": "certs",
+  "description": "Certificate detection tests",
+  "findings": [
+    {
+      "id": "DET-CERT-001",
+      "file": "rsa_2048_cert.pem",
+      "algorithm": "RSA-2048",
+      "usage": "signature",
+      "layer": "cert",
+      "should_find": true,
+      "note": "RSA certificate expiring after PQC deadline"
+    },
+    {
+      "id": "DET-CERT-002",
+      "file": "ecdsa_p256_cert.pem",
+      "algorithm": "ECDSA-P256",
+      "usage": "signature",
+      "layer": "cert",
+      "should_find": true,
+      "note": "ECC certificate"
+    },
+    {
+      "id": "DET-CERT-003",
+      "file": "rsa_1024_weak_cert.pem",
+      "algorithm": "RSA-1024",
+      "usage": "signature",
+      "layer": "cert",
+      "classically_weak": true,
+      "should_find": true,
+      "note": "RSA key size below 2048 bits"
+    },
+    {
+      "id": "DET-CERT-004",
+      "file": "private_key_placeholder.pem",
+      "algorithm": "RSA",
+      "usage": "key_material",
+      "layer": "cert",
+      "should_find": true,
+      "must_redact": true,
+      "note": "Private key file - must be redacted in output"
+    },
+    {
+      "id": "DET-CERT-005",
+      "file": "mldsa_cert_placeholder.pem",
+      "algorithm": "ML-DSA",
+      "usage": "signature",
+      "layer": "cert",
+      "should_find": false,
+      "reason": "PQC algorithm - quantum safe",
+      "milestone": "M4"
+    }
+  ]
+}

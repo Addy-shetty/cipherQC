@@ -6,7 +6,7 @@
 |-----------|--------|-------|-------|
 | M0 Benchmark | todo | qa-engineer | First milestone |
 | M1 Detect MVP | todo | detection-engineer, backend-engineer | Depends on M0 |
-| M1b Design + Landing | todo | frontend-engineer | Parallel with M1 |
+| M1b Design + Landing | doing | frontend-engineer | Parallel with M1 |
 | M2 Tier 1 + GitHub App | todo | fix-engineer, backend-engineer | Depends on M1 |
 | M3 Dashboard v1 | todo | frontend-engineer, backend-engineer | Depends on M2 |
 | M4 Tier 2 + Verify | todo | fix-engineer, qa-engineer | Depends on M3 |
@@ -67,19 +67,19 @@
 
 | Task | Owner | Status | PR |
 |------|-------|--------|-----|
-| Define design tokens (tokens.css) | frontend-engineer | todo | |
-| Write docs/DESIGN-SYSTEM.md | frontend-engineer | todo | |
-| Write docs/UI-INSPIRATION.md | frontend-engineer | todo | |
-| Write docs/LANDING.md | frontend-engineer | todo | |
-| Scaffold Next.js landing site | frontend-engineer | todo | |
-| Hero section with CTA | frontend-engineer | todo | |
-| Problem section with deadlines | frontend-engineer | todo | |
-| How it works (5 steps) | frontend-engineer | todo | |
-| Integrations section | frontend-engineer | todo | |
-| Pricing section | frontend-engineer | todo | |
-| FAQ section | frontend-engineer | todo | |
-| Waitlist form + API endpoint | frontend-engineer, backend-engineer | todo | |
-| SEO: meta, OG image, sitemap | frontend-engineer | todo | |
+| Define design tokens (tokens.css) | frontend-engineer | done | |
+| Write docs/DESIGN-SYSTEM.md | frontend-engineer | done | (existing) |
+| Write docs/UI-INSPIRATION.md | frontend-engineer | done | (existing) |
+| Write docs/LANDING.md | frontend-engineer | done | (existing) |
+| Scaffold Next.js landing site | frontend-engineer | done | |
+| Hero section with CTA | frontend-engineer | done | |
+| Problem section with deadlines | frontend-engineer | done | |
+| How it works (5 steps) | frontend-engineer | done | |
+| Integrations section | frontend-engineer | done | |
+| Pricing section | frontend-engineer | done | |
+| FAQ section | frontend-engineer | done | |
+| Waitlist form + API endpoint | frontend-engineer, backend-engineer | done | (form UI done, API stub) |
+| SEO: meta, OG image, sitemap | frontend-engineer | done | (meta+sitemap done, OG placeholder) |
 | Lighthouse audit (target ≥90) | qa-engineer | todo | |
 | Axe accessibility check | qa-engineer | todo | |
 

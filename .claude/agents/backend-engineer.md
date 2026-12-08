@@ -1,7 +1,6 @@
 ---
 name: backend-engineer
 description: Builds API, worker, GitHub App, MCP server, and DB
-model: sonnet
 tools:
   - Read
   - Bash

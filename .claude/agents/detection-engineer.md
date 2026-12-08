@@ -1,7 +1,6 @@
 ---
 name: detection-engineer
 description: Builds discovery adapters and detection rules
-model: sonnet
 tools:
   - Read
   - Bash

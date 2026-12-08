@@ -1,0 +1,127 @@
+{
+  "fixture": "java",
+  "description": "Java JCA cryptography detection tests",
+  "findings": [
+    {
+      "id": "DET-JAVA-001",
+      "file": "rsa_cipher.java",
+      "line": 7,
+      "algorithm": "RSA",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-002",
+      "file": "rsa_keygen.java",
+      "line": 7,
+      "algorithm": "RSA",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-003",
+      "file": "ec_keygen.java",
+      "line": 7,
+      "algorithm": "EC",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-004",
+      "file": "rsa_signature.java",
+      "line": 7,
+      "algorithm": "RSA",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-005",
+      "file": "ecdsa_signature.java",
+      "line": 7,
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-006",
+      "file": "ecdh_agreement.java",
+      "line": 8,
+      "algorithm": "ECDH",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-007",
+      "file": "md5_hash.java",
+      "line": 6,
+      "algorithm": "MD5",
+      "usage": "hash",
+      "layer": "code",
+      "classically_weak": true,
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-008",
+      "file": "sha1_hash.java",
+      "line": 6,
+      "algorithm": "SHA-1",
+      "usage": "hash",
+      "layer": "code",
+      "should_find": true
+    },
+    {
+      "id": "DET-JAVA-009",
+      "file": "mlkem_safe.java",
+      "line": 7,
+      "algorithm": "ML-KEM-768",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": false,
+      "reason": "PQC algorithm - quantum safe"
+    },
+    {
+      "id": "DET-JAVA-010",
+      "file": "hmac_sha1_safe.java",
+      "line": 7,
+      "algorithm": "HmacSHA1",
+      "usage": "mac",
+      "layer": "code",
+      "should_find": false,
+      "reason": "HMAC-SHA1 is acceptable"
+    },
+    {
+      "id": "DET-JAVA-011",
+      "file": "rsa_in_comment.java",
+      "line": 4,
+      "algorithm": "RSA",
+      "layer": "code",
+      "should_find": false,
+      "reason": "In comment, not actual code"
+    },
+    {
+      "id": "DET-JAVA-012",
+      "file": "rsa_in_string.java",
+      "line": 5,
+      "algorithm": "RSA",
+      "layer": "code",
+      "should_find": false,
+      "reason": "In string literal, not actual crypto call"
+    },
+    {
+      "id": "DET-JAVA-013",
+      "file": "kotlin_jca.kt",
+      "line": 8,
+      "algorithm": "RSA",
+      "usage": "key_establishment",
+      "layer": "code",
+      "should_find": true,
+      "note": "Kotlin calling Java JCA"
+    }
+  ]
+}

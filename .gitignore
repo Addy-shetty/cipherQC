@@ -104,3 +104,6 @@ temp/
 # Coverage
 coverage/
 .nyc_output/
+
+# Test repos (not committed)
+test-repos/

@@ -1,7 +1,6 @@
 ---
 name: fix-engineer
 description: Builds the fix engine (Tier 1 rewrite, Tier 2 LLM patch, Tier 3 plans)
-model: sonnet
 tools:
   - Read
   - Bash

@@ -1,7 +1,6 @@
 ---
 name: security-reviewer
 description: Reviews PRs for security, licence compliance, and crypto correctness
-model: opus
 tools:
   - Read
   - Bash
