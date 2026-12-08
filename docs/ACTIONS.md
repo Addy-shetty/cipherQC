@@ -1,0 +1,125 @@
+# CipherQC — Actions Board
+
+## Milestone Status
+
+| Milestone | Status | Owner | Notes |
+|-----------|--------|-------|-------|
+| M0 Benchmark | todo | qa-engineer | First milestone |
+| M1 Detect MVP | todo | detection-engineer, backend-engineer | Depends on M0 |
+| M1b Design + Landing | todo | frontend-engineer | Parallel with M1 |
+| M2 Tier 1 + GitHub App | todo | fix-engineer, backend-engineer | Depends on M1 |
+| M3 Dashboard v1 | todo | frontend-engineer, backend-engineer | Depends on M2 |
+| M4 Tier 2 + Verify | todo | fix-engineer, qa-engineer | Depends on M3 |
+| M5 Enterprise | todo | all | Depends on M4 |
+
+---
+
+## M0: Benchmark
+
+| Task | Owner | Status | PR |
+|------|-------|--------|-----|
+| Create benchmark directory structure | qa-engineer | todo | |
+| Collect/create 30-50 labelled fixtures | qa-engineer | todo | |
+| Java fixtures (JCA, BouncyCastle) | qa-engineer | todo | |
+| Python fixtures (pyca/cryptography) | qa-engineer | todo | |
+| Go fixtures (crypto/*) | qa-engineer | todo | |
+| JS/TS fixtures (node:crypto, WebCrypto) | qa-engineer | todo | |
+| Config fixtures (nginx, sshd, java.security) | qa-engineer | todo | |
+| Terraform fixtures (AWS TLS policies) | qa-engineer | todo | |
+| Certificate fixtures (RSA, ECC, expired) | qa-engineer | todo | |
+| Write expected.json for each fixture | qa-engineer | todo | |
+| Implement benchmark scorer | qa-engineer | todo | |
+| Add `cipherqc bench` CLI command | backend-engineer | todo | |
+| CI job for benchmark regression | qa-engineer | todo | |
+
+---
+
+## M1: Detect MVP
+
+| Task | Owner | Status | PR |
+|------|-------|--------|-----|
+| Define core model interfaces | architect | todo | |
+| Implement CryptoAsset, Finding, Location models | detection-engineer | todo | |
+| cbomkit adapter (Docker wrapper) | detection-engineer | todo | |
+| opengrep adapter (subprocess) | detection-engineer | todo | |
+| Write opengrep rules: JS/TS crypto | detection-engineer | todo | |
+| Write opengrep rules: C# System.Security | detection-engineer | todo | |
+| Write opengrep rules: JWT libraries | detection-engineer | todo | |
+| Config parser: nginx ssl_* directives | detection-engineer | todo | |
+| Config parser: sshd_config KEX/HostKey | detection-engineer | todo | |
+| Config parser: java.security | detection-engineer | todo | |
+| Cert parser (PEM, DER, PKCS#12) | detection-engineer | todo | |
+| Deps checker with version map | detection-engineer | todo | |
+| Policy pack: nist-ir-8547 | detection-engineer | todo | |
+| Policy evaluator | detection-engineer | todo | |
+| Risk scorer implementation | detection-engineer | todo | |
+| SARIF 2.1.0 output | backend-engineer | todo | |
+| CycloneDX CBOM output | backend-engineer | todo | |
+| CLI: `cipherqc scan` command | backend-engineer | todo | |
+| MCP server: pqc_scan tool | backend-engineer | todo | |
+| MCP server: pqc_explain tool | backend-engineer | todo | |
+| MCP server: pqc_cbom tool | backend-engineer | todo | |
+| MCP server: pqc_policy tool | backend-engineer | todo | |
+
+---
+
+## M1b: Design + Landing
+
+| Task | Owner | Status | PR |
+|------|-------|--------|-----|
+| Define design tokens (tokens.css) | frontend-engineer | todo | |
+| Write docs/DESIGN-SYSTEM.md | frontend-engineer | todo | |
+| Write docs/UI-INSPIRATION.md | frontend-engineer | todo | |
+| Write docs/LANDING.md | frontend-engineer | todo | |
+| Scaffold Next.js landing site | frontend-engineer | todo | |
+| Hero section with CTA | frontend-engineer | todo | |
+| Problem section with deadlines | frontend-engineer | todo | |
+| How it works (5 steps) | frontend-engineer | todo | |
+| Integrations section | frontend-engineer | todo | |
+| Pricing section | frontend-engineer | todo | |
+| FAQ section | frontend-engineer | todo | |
+| Waitlist form + API endpoint | frontend-engineer, backend-engineer | todo | |
+| SEO: meta, OG image, sitemap | frontend-engineer | todo | |
+| Lighthouse audit (target ≥90) | qa-engineer | todo | |
+| Axe accessibility check | qa-engineer | todo | |
+
+---
+
+## Decisions log
+
+| Date | Decision | Rationale |
+|------|----------|-----------|
+| 2026-12-08 | Product name: CipherQC | User request |
+| 2026-12-08 | CLI command: `cipherqc` | Match product name |
+| 2026-12-08 | Use CycloneDX 1.6 as internal format | ADR-001: standards compliance |
+| 2026-12-08 | Scanners in Docker containers | ADR-002: isolation, reproducibility |
+| 2026-12-08 | LLM patches require verification | ADR-003: crypto correctness |
+| 2026-12-08 | MCP tools keep `pqc_` prefix | Established convention; brand via "Developed by CipherQC" |
+| 2026-12-08 | Tier 2 success target: 60% | User confirmed as reasonable |
+| 2026-12-08 | On-prem retention: 3-9 months configurable | Per-contract flexibility for regulated customers |
+
+---
+
+## Deferred (ponytail debt)
+
+*Run `/ponytail-debt` at milestone end and copy ledger here.*
+
+| Location | Shortcut | Upgrade path |
+|----------|----------|--------------|
+| — | — | — |
+
+---
+
+## Blocked / questions for the human
+
+| # | Question | Context | Status |
+|---|----------|---------|--------|
+| 1 | Should MCP tools use `pqc_` or `cipherqc_` prefix? | MCP tool naming convention | **resolved** — keep `pqc_`, add "Developed by CipherQC" branding |
+| 2 | Tier 2 success target: 60% reasonable? | PRD success metrics | **resolved** — yes, 60% confirmed |
+| 3 | On-prem scan result retention policy? | Data lifecycle | **resolved** — 3-9 months, configurable per contract |
+| 4 | Interactive mockup "PQC Fixer — Org Dashboard" — where is it? | Referenced in spec but not provided | **resolved** — created as `docs/DASHBOARD-MOCKUP.md` |
+| 5 | Ponytail plugin: install confirmed? | Plugin reload shows 2 plugins but unclear if ponytail active | **open** — proceeding without, will add ponytail comments manually |
+
+---
+
+*Last updated: 2026-12-08*
