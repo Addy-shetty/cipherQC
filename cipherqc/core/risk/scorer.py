@@ -136,7 +136,7 @@ def calculate_risk_score(
     # Apply reachability multiplier
     multiplier = REACHABILITY_MULTIPLIERS.get(finding.reachability, 1.0)
     if multiplier < 1.0:
-        factors.append(f"reachability: {finding.reachability.value} (×{multiplier})")
+        factors.append(f"reachability: {finding.reachability.value} (x{multiplier})")
 
     final_score = int(base_score * multiplier)
 

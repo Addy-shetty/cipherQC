@@ -50,19 +50,59 @@ def scan(
     profile: Annotated[str, typer.Option(help="Policy profile")] = "nist-ir-8547",
     sarif: Annotated[Path | None, typer.Option(help="Output SARIF file")] = None,
     cbom: Annotated[Path | None, typer.Option(help="Output CBOM file")] = None,
-    json_output: Annotated[bool, typer.Option("--json", help="JSON output")] = False,  # noqa: ARG001
+    json_output: Annotated[bool, typer.Option("--json", help="JSON output")] = False,
+    exposure: Annotated[str, typer.Option(help="Exposure level")] = "internal",
 ) -> None:
     """Scan for quantum-vulnerable cryptography."""
+    import json as json_module
+
+    from cipherqc.core.discover.scanner import scan as run_scan
+    from cipherqc.core.report.sarif import write_sarif
+
+    if not path.exists():
+        console.print(f"[red]Path not found:[/red] {path}")
+        raise typer.Exit(1)
+
     console.print(f"[bold]Scanning[/bold] {path.resolve()}")
     console.print(f"Profile: [cyan]{profile}[/cyan]")
 
-    # ponytail: implement full scan pipeline (M1)
-    console.print("[yellow]Scan not yet implemented - M1 milestone[/yellow]")
+    result = run_scan(path, profile=profile, exposure=exposure)
+
+    if json_output:
+        console.print(json_module.dumps(result.to_dict(), indent=2))
+    else:
+        summary = result.summary
+        total = summary.get("total_findings", 0)
+        by_sev = summary.get("by_severity", {})
+
+        console.print()
+        console.print(f"[bold]Findings:[/bold] {total}")
+        if total > 0:
+            console.print(
+                f"  [red]Critical: {by_sev.get('Critical', 0)}[/red] | "
+                f"[yellow]High: {by_sev.get('High', 0)}[/yellow] | "
+                f"[blue]Medium: {by_sev.get('Medium', 0)}[/blue] | "
+                f"[dim]Low: {by_sev.get('Low', 0)}[/dim]"
+            )
+            console.print()
+            console.print("[bold]Top findings:[/bold]")
+            for finding in result.findings[:5]:
+                sev = finding.severity.lower()
+                console.print(
+                    f"  [{sev}]{finding.severity}[/{sev}] ({finding.risk_score}) "
+                    f"{finding.asset.name} @ {finding.location.file_path}:"
+                    f"{finding.location.line}"
+                )
+        else:
+            console.print("[green]No quantum-vulnerable cryptography found.[/green]")
 
     if sarif:
-        console.print(f"SARIF output: {sarif}")
+        write_sarif(result, sarif)
+        console.print(f"[green]SARIF written to {sarif}[/green]")
+
     if cbom:
-        console.print(f"CBOM output: {cbom}")
+        # ponytail: implement CBOM output (M1)
+        console.print(f"[yellow]CBOM output not yet implemented: {cbom}[/yellow]")
 
 
 @app.command()

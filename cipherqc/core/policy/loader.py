@@ -106,18 +106,22 @@ def _matches_rule(asset: CryptoAsset, rule: PolicyRule) -> bool:
 
         if asset.primitive:
             asset_prim = asset.primitive.value.lower()
-            if not any(prim.lower() in asset_prim or asset_prim in prim.lower() for prim in primitives):
+            match = any(
+                prim.lower() in asset_prim or asset_prim in prim.lower()
+                for prim in primitives
+            )
+            if not match:
                 return False
         else:
             return False
 
     # Check key size (less than)
-    if "key_size_lt" in matches:
+    if "key_size_lt" in matches:  # noqa: SIM102
         if not asset.key_size or asset.key_size >= matches["key_size_lt"]:
             return False
 
     # Check key size (greater than)
-    if "key_size_gt" in matches:
+    if "key_size_gt" in matches:  # noqa: SIM102
         if not asset.key_size or asset.key_size <= matches["key_size_gt"]:
             return False
 

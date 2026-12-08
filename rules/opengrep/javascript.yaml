@@ -316,16 +316,9 @@ rules:
     message: "JWT with RSA signature is quantum-vulnerable."
     severity: WARNING
     languages: [javascript, typescript]
-    patterns:
-      - pattern: jwt.sign(..., { algorithm: 'RS256' })
-      - pattern: jwt.sign(..., { algorithm: "RS256" })
-      - pattern: jwt.sign(..., { algorithm: 'RS384' })
-      - pattern: jwt.sign(..., { algorithm: "RS384" })
-      - pattern: jwt.sign(..., { algorithm: 'RS512' })
-      - pattern: jwt.sign(..., { algorithm: "RS512" })
-      - pattern: jwt.sign(..., { algorithm: 'PS256' })
-      - pattern: jwt.sign(..., { algorithm: 'PS384' })
-      - pattern: jwt.sign(..., { algorithm: 'PS512' })
+    pattern-either:
+      - pattern: jwt.sign($DATA, $KEY, $OPTS)
+      - pattern: jws.sign($PAYLOAD, $KEY, $OPTS)
     metadata:
       category: quantum-vulnerable
       algorithm: RSA
@@ -336,11 +329,8 @@ rules:
     message: "JWT with ECDSA signature is quantum-vulnerable."
     severity: WARNING
     languages: [javascript, typescript]
-    patterns:
-      - pattern: jwt.sign(..., { algorithm: 'ES256' })
-      - pattern: jwt.sign(..., { algorithm: "ES256" })
-      - pattern: jwt.sign(..., { algorithm: 'ES384' })
-      - pattern: jwt.sign(..., { algorithm: 'ES512' })
+    pattern-either:
+      - pattern: jwt.sign($DATA, $KEY, $OPTS)
     metadata:
       category: quantum-vulnerable
       algorithm: ECDSA
