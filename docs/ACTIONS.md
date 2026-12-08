@@ -5,7 +5,7 @@
 | Milestone | Status | Owner | Notes |
 |-----------|--------|-------|-------|
 | M0 Benchmark | done | qa-engineer | 48 fixtures, scorer implemented |
-| M1 Detect MVP | todo | detection-engineer, backend-engineer | Depends on M0 |
+| M1 Detect MVP | doing | detection-engineer, backend-engineer | Core scan pipeline done |
 | M1b Design + Landing | doing | frontend-engineer | Parallel with M1 |
 | M2 Tier 1 + GitHub App | todo | fix-engineer, backend-engineer | Depends on M1 |
 | M3 Dashboard v1 | todo | frontend-engineer, backend-engineer | Depends on M2 |
@@ -38,28 +38,34 @@
 
 | Task | Owner | Status | PR |
 |------|-------|--------|-----|
-| Define core model interfaces | architect | todo | |
-| Implement CryptoAsset, Finding, Location models | detection-engineer | todo | |
+| Define core model interfaces | architect | done | |
+| Implement CryptoAsset, Finding, Location models | detection-engineer | done | |
 | cbomkit adapter (Docker wrapper) | detection-engineer | todo | |
-| opengrep adapter (subprocess) | detection-engineer | todo | |
-| Write opengrep rules: JS/TS crypto | detection-engineer | todo | |
+| opengrep/semgrep adapter (subprocess) | detection-engineer | done | |
+| Write opengrep rules: Python crypto | detection-engineer | done | |
+| Write opengrep rules: JS/TS crypto | detection-engineer | done | |
+| Write opengrep rules: Java JCA | detection-engineer | done | |
 | Write opengrep rules: C# System.Security | detection-engineer | todo | |
-| Write opengrep rules: JWT libraries | detection-engineer | todo | |
 | Config parser: nginx ssl_* directives | detection-engineer | todo | |
 | Config parser: sshd_config KEX/HostKey | detection-engineer | todo | |
 | Config parser: java.security | detection-engineer | todo | |
 | Cert parser (PEM, DER, PKCS#12) | detection-engineer | todo | |
 | Deps checker with version map | detection-engineer | todo | |
-| Policy pack: nist-ir-8547 | detection-engineer | todo | |
-| Policy evaluator | detection-engineer | todo | |
-| Risk scorer implementation | detection-engineer | todo | |
-| SARIF 2.1.0 output | backend-engineer | todo | |
+| Policy pack: nist-ir-8547 | detection-engineer | done | |
+| Policy pack: india-dst | detection-engineer | done | |
+| Policy evaluator | detection-engineer | done | |
+| Risk scorer implementation | detection-engineer | done | |
+| SARIF 2.1.0 output | backend-engineer | done | |
 | CycloneDX CBOM output | backend-engineer | todo | |
-| CLI: `cipherqc scan` command | backend-engineer | todo | |
+| CLI: `cipherqc scan` command | backend-engineer | done | |
 | MCP server: pqc_scan tool | backend-engineer | todo | |
 | MCP server: pqc_explain tool | backend-engineer | todo | |
 | MCP server: pqc_cbom tool | backend-engineer | todo | |
 | MCP server: pqc_policy tool | backend-engineer | todo | |
+
+**Demo results** (2026-12-08):
+- Scanned authlib: 7 findings (ECDH, ECDSA, RSA in jose module)
+- SARIF output generates valid 2.1.0 schema
 
 ---
 
