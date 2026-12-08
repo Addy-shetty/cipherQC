@@ -97,13 +97,58 @@ def report(
 @app.command()
 def bench(
     path: Annotated[Path, typer.Argument(help="Benchmark fixtures path")] = Path("benchmarks"),
-    compare: Annotated[bool, typer.Option(help="Compare with baseline")] = True,  # noqa: ARG001
+    compare: Annotated[bool, typer.Option(help="Compare with baseline")] = True,
+    json_out: Annotated[Path | None, typer.Option("--json", help="Output JSON file")] = None,
+    verbose: Annotated[bool, typer.Option("-v", help="Verbose output")] = False,
 ) -> None:
     """Run detection benchmark and report precision/recall."""
-    console.print(f"[bold]Running benchmark[/bold] from {path.resolve()}")
+    import json
+    import sys
 
-    # ponytail: implement benchmark runner (M0)
-    console.print("[yellow]Benchmark not yet implemented - M0 milestone[/yellow]")
+    sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+    from benchmarks.scorer import format_results, run_benchmark, to_json
+
+    fixtures_path = path / "fixtures" if (path / "fixtures").exists() else path
+
+    if not fixtures_path.exists():
+        console.print(f"[red]Fixtures path not found:[/red] {fixtures_path}")
+        raise typer.Exit(1)
+
+    console.print(f"[bold]Running benchmark[/bold] from {fixtures_path.resolve()}")
+
+    summary = run_benchmark(fixtures_path)
+    console.print(format_results(summary, verbose=verbose))
+
+    if json_out:
+        with open(json_out, "w") as f:
+            json.dump(to_json(summary), f, indent=2)
+        console.print(f"[green]Results written to {json_out}[/green]")
+
+    if compare:
+        baseline_path = path / "baseline.json"
+        if baseline_path.exists():
+            with open(baseline_path) as f:
+                baseline = json.load(f)
+            baseline_precision = baseline.get("overall", {}).get("precision", 0)
+            baseline_recall = baseline.get("overall", {}).get("recall", 0)
+
+            precision_drop = baseline_precision - summary.precision
+            recall_drop = baseline_recall - summary.recall
+
+            if precision_drop > 0.02:
+                console.print(
+                    f"[red]FAIL: Precision dropped {precision_drop*100:.1f}% (threshold: 2%)[/red]"
+                )
+                raise typer.Exit(1)
+            if recall_drop > 0.02:
+                console.print(
+                    f"[red]FAIL: Recall dropped {recall_drop*100:.1f}% (threshold: 2%)[/red]"
+                )
+                raise typer.Exit(1)
+
+            console.print("[green]Benchmark passed: within baseline threshold[/green]")
+        else:
+            console.print("[dim]No baseline.json found, skipping comparison[/dim]")
 
 
 @app.command()
