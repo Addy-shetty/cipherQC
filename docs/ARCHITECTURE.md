@@ -90,9 +90,9 @@ Score 0–100 with explainable factors:
 
 ```python
 score = (
-    usage_weight[finding.usage]           # 10-40
-    + exposure_weight[finding.exposure]   # 5-20
-    + lifetime_weight[finding.lifetime]   # 6-20
+    usage_weight[finding.usage]  # 10-40
+    + exposure_weight[finding.exposure]  # 5-20
+    + lifetime_weight[finding.lifetime]  # 6-20
     + (15 if classically_broken else 0)
     + (10 if cert_expires_after_deadline else 0)
 ) * reachability_multiplier[finding.reachability]  # 0.2-1.0

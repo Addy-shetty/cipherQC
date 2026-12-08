@@ -1,0 +1,146 @@
+# India DST National Quantum Mission
+# Source: https://dst.gov.in/national-quantum-mission
+#
+# Key dates:
+# - CII (Critical Information Infrastructure): 2029
+# - Enterprise foundations: 2028
+# - High-priority systems: 2030
+# - Complete migration: 2033
+#
+# CERT-In CBOM requirements apply to regulated entities.
+
+name: india-dst
+version: "1.0.0"
+description: "India DST National Quantum Mission cryptographic transition timeline"
+source_url: "https://dst.gov.in/national-quantum-mission"
+
+rules:
+  # Key establishment - high priority
+  - id: india-rsa-key-transport
+    description: "RSA key transport must migrate to PQC"
+    matches:
+      primitive: ["key-transport", "pke"]
+      algorithm: ["RSA", "RSA-OAEP", "RSAES-PKCS1-v1_5"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  - id: india-ecdh
+    description: "ECDH must migrate to PQC or hybrid"
+    matches:
+      primitive: ["key-agree"]
+      algorithm: ["ECDH", "X25519", "X448"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  - id: india-dh
+    description: "Finite-field DH must migrate to PQC"
+    matches:
+      primitive: ["key-agree"]
+      algorithm: ["DH", "DHE"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  # Signatures
+  - id: india-rsa-signature
+    description: "RSA signatures must migrate to PQC"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["RSA", "RSA-PSS", "RSASSA-PKCS1-v1_5"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  - id: india-ecdsa
+    description: "ECDSA must migrate to PQC"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["ECDSA"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  - id: india-eddsa
+    description: "EdDSA must migrate to PQC"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["EdDSA", "Ed25519", "Ed448"]
+    severity: High
+    deadline: "2030-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Enterprise High-Priority Systems"
+
+  # CII systems - earlier deadline
+  - id: india-cii-key-establishment
+    description: "CII systems require earlier PQC migration"
+    matches:
+      primitive: ["key-transport", "key-agree", "pke"]
+      algorithm: ["RSA", "RSA-OAEP", "ECDH", "DH", "X25519"]
+      tags: ["cii", "critical-infrastructure"]
+    severity: Critical
+    deadline: "2029-12-31"
+    allowed_replacements: ["ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "DST NQM Roadmap, Critical Information Infrastructure"
+
+  # Classically weak - immediate
+  - id: india-md5
+    description: "MD5 is prohibited"
+    matches:
+      primitive: ["hash"]
+      algorithm: ["MD5"]
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["SHA-256", "SHA-384", "SHA-512"]
+    hybrid_allowed: false
+    citation: "CERT-In Advisory"
+
+  - id: india-sha1
+    description: "SHA-1 is deprecated"
+    matches:
+      primitive: ["hash", "signature"]
+      algorithm: ["SHA-1", "SHA1"]
+    severity: High
+    deadline: "2024-12-31"
+    allowed_replacements: ["SHA-256", "SHA-384", "SHA-512"]
+    hybrid_allowed: false
+    citation: "CERT-In Advisory"
+
+  - id: india-des
+    description: "DES/3DES is prohibited"
+    matches:
+      primitive: ["block-cipher"]
+      algorithm: ["DES", "3DES", "TDES"]
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["AES-128", "AES-256"]
+    hybrid_allowed: false
+    citation: "RBI Cyber Security Guidelines"
+
+  - id: india-rsa-small
+    description: "RSA keys must be at least 2048 bits"
+    matches:
+      algorithm: ["RSA"]
+      key_size_lt: 2048
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["RSA-2048", "RSA-3072", "ML-KEM", "ML-DSA"]
+    hybrid_allowed: false
+    citation: "RBI Cyber Security Guidelines"
+
+# CERT-In CBOM compliance note:
+# Regulated entities must maintain and submit Cryptographic Bill of Materials
+# demonstrating complete inventory, risk assessment, and migration progress.

@@ -1,0 +1,149 @@
+# NIST IR 8547: Transition to Post-Quantum Cryptography Standards
+# Source: https://csrc.nist.gov/pubs/ir/8547/ipd
+#
+# Key dates:
+# - Deprecated: 2030
+# - Disallowed: 2035
+
+name: nist-ir-8547
+version: "1.0.0"
+description: "NIST IR 8547 transition timeline for post-quantum cryptography"
+source_url: "https://csrc.nist.gov/pubs/ir/8547/ipd"
+
+rules:
+  # Key establishment
+  - id: nist-rsa-key-transport
+    description: "RSA key transport is quantum-vulnerable"
+    matches:
+      primitive: ["key-transport", "pke"]
+      algorithm: ["RSA", "RSA-OAEP", "RSAES-PKCS1-v1_5"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.1"
+
+  - id: nist-ecdh
+    description: "ECDH is quantum-vulnerable"
+    matches:
+      primitive: ["key-agree"]
+      algorithm: ["ECDH", "X25519", "X448"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.1"
+
+  - id: nist-dh
+    description: "Finite-field DH is quantum-vulnerable"
+    matches:
+      primitive: ["key-agree"]
+      algorithm: ["DH", "DHE"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-KEM-512", "ML-KEM-768", "ML-KEM-1024"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.1"
+
+  # Signatures
+  - id: nist-rsa-signature
+    description: "RSA signatures are quantum-vulnerable"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["RSA", "RSA-PSS", "RSASSA-PKCS1-v1_5"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87", "SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.2"
+
+  - id: nist-ecdsa
+    description: "ECDSA is quantum-vulnerable"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["ECDSA"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.2"
+
+  - id: nist-eddsa
+    description: "EdDSA is quantum-vulnerable"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["EdDSA", "Ed25519", "Ed448"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.2"
+
+  - id: nist-dsa
+    description: "DSA is quantum-vulnerable"
+    matches:
+      primitive: ["signature"]
+      algorithm: ["DSA"]
+    severity: High
+    deadline: "2035-12-31"
+    allowed_replacements: ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    hybrid_allowed: true
+    citation: "NIST IR 8547, Section 4.2"
+
+  # Classically weak (immediate)
+  - id: nist-md5
+    description: "MD5 is cryptographically broken"
+    matches:
+      primitive: ["hash"]
+      algorithm: ["MD5"]
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["SHA-256", "SHA-384", "SHA-512", "SHA3-256", "SHA3-384", "SHA3-512"]
+    hybrid_allowed: false
+    citation: "NIST SP 800-131A Rev. 2"
+
+  - id: nist-sha1
+    description: "SHA-1 is deprecated for digital signatures"
+    matches:
+      primitive: ["hash", "signature"]
+      algorithm: ["SHA-1", "SHA1"]
+      # Exclude HMAC-SHA1 which is still acceptable
+      exclude_primitive: ["mac"]
+    severity: High
+    deadline: "2024-12-31"
+    allowed_replacements: ["SHA-256", "SHA-384", "SHA-512"]
+    hybrid_allowed: false
+    citation: "NIST SP 800-131A Rev. 2"
+
+  - id: nist-des
+    description: "DES/3DES is deprecated"
+    matches:
+      primitive: ["block-cipher"]
+      algorithm: ["DES", "3DES", "TDES", "Triple-DES"]
+    severity: High
+    deadline: "2024-12-31"
+    allowed_replacements: ["AES-128", "AES-192", "AES-256"]
+    hybrid_allowed: false
+    citation: "NIST SP 800-131A Rev. 2"
+
+  - id: nist-rc4
+    description: "RC4 is broken"
+    matches:
+      primitive: ["stream-cipher"]
+      algorithm: ["RC4", "ARC4", "ARCFOUR"]
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["AES-GCM", "ChaCha20-Poly1305"]
+    hybrid_allowed: false
+    citation: "RFC 7465"
+
+  - id: nist-rsa-small-key
+    description: "RSA keys smaller than 2048 bits are insecure"
+    matches:
+      algorithm: ["RSA"]
+      key_size_lt: 2048
+    severity: Critical
+    deadline: "2024-12-31"
+    allowed_replacements: ["RSA-2048", "RSA-3072", "RSA-4096", "ML-DSA", "ML-KEM"]
+    hybrid_allowed: false
+    citation: "NIST SP 800-131A Rev. 2"
