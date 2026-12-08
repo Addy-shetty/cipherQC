@@ -1,0 +1,225 @@
+rules:
+  # =============================================================================
+  # RSA - Quantum Vulnerable
+  # =============================================================================
+  - id: python-rsa-keygen
+    message: "RSA key generation is quantum-vulnerable. Consider ML-KEM for key establishment."
+    severity: WARNING
+    languages: [python]
+    pattern: rsa.generate_private_key(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: key_establishment
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  - id: python-rsa-encrypt
+    message: "RSA encryption is quantum-vulnerable. Consider ML-KEM + AES-GCM."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: $KEY.encrypt($DATA, $PADDING)
+      - pattern: PKCS1v15()
+      - pattern: OAEP(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: encryption
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # ECDSA - Quantum Vulnerable
+  # =============================================================================
+  - id: python-ecdsa-keygen
+    message: "ECDSA key generation is quantum-vulnerable. Consider ML-DSA for signatures."
+    severity: WARNING
+    languages: [python]
+    pattern: ec.generate_private_key(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  - id: python-ecdsa-sign
+    message: "ECDSA signing is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [python]
+    pattern: ec.ECDSA(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # ECDH - Quantum Vulnerable
+  # =============================================================================
+  - id: python-ecdh-exchange
+    message: "ECDH key exchange is quantum-vulnerable. Consider ML-KEM or X25519+ML-KEM hybrid."
+    severity: WARNING
+    languages: [python]
+    pattern: $KEY.exchange(ec.ECDH(), ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDH
+      usage: key_establishment
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  # =============================================================================
+  # MD5 - Classically Weak
+  # =============================================================================
+  - id: python-md5-hash
+    message: "MD5 is cryptographically broken. Use SHA-256 or stronger."
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.md5()
+    pattern-not-inside: |
+      hmac.new(..., 'md5', ...)
+    metadata:
+      category: classically-weak
+      algorithm: MD5
+      usage: hash
+      cwe: "CWE-328"
+      references:
+        - https://www.rfc-editor.org/rfc/rfc6151
+
+  # =============================================================================
+  # SHA-1 - Classically Weak (for signatures, not HMAC)
+  # =============================================================================
+  - id: python-sha1-hash
+    message: "SHA-1 is deprecated for digital signatures. Use SHA-256 or stronger."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: hashlib.sha1(...)
+      - pattern: hashlib.sha1()
+    pattern-not-inside: |
+      hmac.new(...)
+    metadata:
+      category: classically-weak
+      algorithm: SHA1
+      usage: hash
+      cwe: "CWE-328"
+      references:
+        - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+
+  # =============================================================================
+  # PyJWT - JWT Algorithm Detection
+  # =============================================================================
+  - id: python-pyjwt-rsa
+    message: "JWT with RSA signature (RS256/RS384/RS512) is quantum-vulnerable."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: jwt.encode(..., algorithm="RS256", ...)
+      - pattern: jwt.encode(..., algorithm="RS384", ...)
+      - pattern: jwt.encode(..., algorithm="RS512", ...)
+      - pattern: jwt.encode(..., algorithm="PS256", ...)
+      - pattern: jwt.encode(..., algorithm="PS384", ...)
+      - pattern: jwt.encode(..., algorithm="PS512", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: python-pyjwt-ecdsa
+    message: "JWT with ECDSA signature (ES256/ES384/ES512) is quantum-vulnerable."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: jwt.encode(..., algorithm="ES256", ...)
+      - pattern: jwt.encode(..., algorithm="ES384", ...)
+      - pattern: jwt.encode(..., algorithm="ES512", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # EdDSA - Quantum Vulnerable
+  # =============================================================================
+  - id: python-eddsa-keygen
+    message: "EdDSA (Ed25519/Ed448) is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: ed25519.Ed25519PrivateKey.generate()
+      - pattern: ed448.Ed448PrivateKey.generate()
+    metadata:
+      category: quantum-vulnerable
+      algorithm: EdDSA
+      usage: signature
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  # =============================================================================
+  # DSA - Quantum Vulnerable and Deprecated
+  # =============================================================================
+  - id: python-dsa-keygen
+    message: "DSA is quantum-vulnerable and deprecated. Consider ML-DSA."
+    severity: ERROR
+    languages: [python]
+    pattern: dsa.generate_private_key(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: DSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # DH - Quantum Vulnerable
+  # =============================================================================
+  - id: python-dh-keygen
+    message: "Finite-field DH is quantum-vulnerable. Consider ML-KEM."
+    severity: WARNING
+    languages: [python]
+    patterns:
+      - pattern: dh.generate_parameters(...)
+      - pattern: dh.DHParameterNumbers(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: DH
+      usage: key_establishment
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # Weak Ciphers - Classically Weak
+  # =============================================================================
+  - id: python-des-cipher
+    message: "DES/3DES is deprecated. Use AES-256-GCM."
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern: algorithms.TripleDES(...)
+      - pattern: algorithms.CAST5(...)
+      - pattern: Blowfish(...)
+    metadata:
+      category: classically-weak
+      algorithm: DES
+      usage: encryption
+      cwe: "CWE-327"
+
+  - id: python-rc4-cipher
+    message: "RC4 is broken. Use AES-256-GCM or ChaCha20-Poly1305."
+    severity: ERROR
+    languages: [python]
+    pattern: algorithms.ARC4(...)
+    metadata:
+      category: classically-weak
+      algorithm: RC4
+      usage: encryption
+      cwe: "CWE-327"
+      references:
+        - https://www.rfc-editor.org/rfc/rfc7465

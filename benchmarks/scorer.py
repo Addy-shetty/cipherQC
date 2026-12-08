@@ -87,13 +87,12 @@ def load_fixtures(fixtures_path: Path) -> dict[str, dict[str, Any]]:
     return fixtures
 
 
-def run_detection_stub(fixture_path: Path) -> list[dict[str, Any]]:
+def run_detection_stub(fixture_path: Path) -> list[dict[str, Any]]:  # noqa: ARG001
     """Stub for running detection on a fixture.
 
     In M1, this will call the actual detection pipeline.
     For now, returns empty list (all findings are false negatives).
     """
-    # ponytail: implement actual detection pipeline integration (M1)
     return []
 
 
@@ -196,21 +195,28 @@ def format_results(summary: BenchmarkSummary, verbose: bool = False) -> str:
     lines.append(f"  Precision: {summary.precision * 100:.1f}%")
     lines.append(f"  Recall:    {summary.recall * 100:.1f}%")
     lines.append(f"  F1 Score:  {summary.f1 * 100:.1f}%")
-    lines.append(f"  TP: {summary.total_true_positives}  FP: {summary.total_false_positives}  FN: {summary.total_false_negatives}")
+    tp = summary.total_true_positives
+    fp = summary.total_false_positives
+    fn = summary.total_false_negatives
+    lines.append(f"  TP: {tp}  FP: {fp}  FN: {fn}")
     lines.append("")
 
     # Per-layer metrics
     lines.append("BY LAYER")
     lines.append("-" * 40)
     for layer, result in sorted(summary.results_by_layer.items()):
-        lines.append(f"  {layer:12} P: {result.precision * 100:5.1f}%  R: {result.recall * 100:5.1f}%  F1: {result.f1 * 100:5.1f}%")
+        p, r, f1 = result.precision * 100, result.recall * 100, result.f1 * 100
+        lines.append(f"  {layer:12} P: {p:5.1f}%  R: {r:5.1f}%  F1: {f1:5.1f}%")
     lines.append("")
 
     # Per-fixture metrics
     lines.append("BY FIXTURE")
     lines.append("-" * 40)
     for fixture, result in sorted(summary.results_by_fixture.items()):
-        lines.append(f"  {fixture:12} P: {result.precision * 100:5.1f}%  R: {result.recall * 100:5.1f}%  F1: {result.f1 * 100:5.1f}%  (TP:{result.true_positives} FP:{result.false_positives} FN:{result.false_negatives})")
+        p, r, f1 = result.precision * 100, result.recall * 100, result.f1 * 100
+        tp, fp, fn = result.true_positives, result.false_positives, result.false_negatives
+        stats = f"(TP:{tp} FP:{fp} FN:{fn})"
+        lines.append(f"  {fixture:12} P: {p:5.1f}%  R: {r:5.1f}%  F1: {f1:5.1f}%  {stats}")
 
     if verbose:
         lines.append("")

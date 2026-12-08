@@ -1,0 +1,157 @@
+rules:
+  # RSA Key Generation (Node.js crypto)
+  - id: js-rsa-keygen
+    patterns:
+      - pattern: crypto.generateKeyPairSync('rsa', ...)
+      - pattern: crypto.generateKeyPair('rsa', ...)
+    message: "RSA key generation is quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: key_establishment
+      layer: code
+
+  # ECDH Key Exchange
+  - id: js-ecdh
+    patterns:
+      - pattern: crypto.createECDH(...)
+      - pattern: crypto.generateKeyPairSync('ec', ...)
+      - pattern: crypto.generateKeyPair('ec', ...)
+    message: "ECDH/ECDSA is quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: ECDH
+      usage: key_establishment
+      layer: code
+
+  # RSA Sign
+  - id: js-rsa-sign
+    pattern: crypto.createSign($ALGO)
+    message: "RSA/ECDSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: signature
+      layer: code
+
+  # MD5 Hash
+  - id: js-md5
+    patterns:
+      - pattern: crypto.createHash('md5')
+      - pattern: crypto.createHash("md5")
+    message: "MD5 is cryptographically broken"
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      algorithm: MD5
+      usage: hash
+      layer: code
+      classically_weak: true
+
+  # SHA-1 Hash
+  - id: js-sha1
+    patterns:
+      - pattern: crypto.createHash('sha1')
+      - pattern: crypto.createHash("sha1")
+    message: "SHA-1 is deprecated for cryptographic use"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: SHA-1
+      usage: hash
+      layer: code
+
+  # WebCrypto ECDSA
+  - id: js-webcrypto-ecdsa
+    pattern: subtle.generateKey({name: 'ECDSA', ...}, ...)
+    message: "ECDSA is quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code
+
+  # WebCrypto RSA
+  - id: js-webcrypto-rsa
+    patterns:
+      - pattern: subtle.generateKey({name: 'RSA-OAEP', ...}, ...)
+      - pattern: subtle.generateKey({name: 'RSA-PSS', ...}, ...)
+      - pattern: subtle.generateKey({name: 'RSASSA-PKCS1-v1_5', ...}, ...)
+    message: "RSA is quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: key_establishment
+      layer: code
+
+  # JWT RS256/ES256 (jose library)
+  - id: js-jwt-jose-rs
+    patterns:
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'RS256', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'RS384', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'RS512', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'PS256', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'PS384', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'PS512', ...})
+    message: "JWT RSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: signature
+      layer: code
+
+  - id: js-jwt-jose-es
+    patterns:
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'ES256', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'ES384', ...})
+      - pattern: new SignJWT(...).setProtectedHeader({alg: 'ES512', ...})
+    message: "JWT ECDSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code
+
+  - id: js-jwt-jose-eddsa
+    pattern: new SignJWT(...).setProtectedHeader({alg: 'EdDSA', ...})
+    message: "JWT EdDSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: EdDSA
+      usage: signature
+      layer: code
+
+  # jsonwebtoken library
+  - id: js-jsonwebtoken-rs
+    patterns:
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'RS256', ...})
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'RS384', ...})
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'RS512', ...})
+    message: "JWT RSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: signature
+      layer: code
+
+  - id: js-jsonwebtoken-es
+    patterns:
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'ES256', ...})
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'ES384', ...})
+      - pattern: jwt.sign($PAYLOAD, $KEY, {algorithm: 'ES512', ...})
+    message: "JWT ECDSA signatures are quantum-vulnerable"
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code

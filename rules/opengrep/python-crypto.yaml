@@ -1,0 +1,110 @@
+rules:
+  # RSA Key Generation
+  - id: python-rsa-keygen
+    pattern: rsa.generate_private_key(...)
+    message: "RSA key generation is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: key_establishment
+      layer: code
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  # ECDSA Signature
+  - id: python-ecdsa-sign
+    pattern: ec.generate_private_key($CURVE, ...)
+    message: "ECDSA is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code
+
+  - id: python-ecdsa-sign-2
+    pattern: ECDSA(...)
+    message: "ECDSA signature is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code
+
+  # ECDH Key Exchange
+  - id: python-ecdh
+    pattern: $X.exchange($ALGO, $PEER)
+    message: "ECDH key exchange is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: ECDH
+      usage: key_establishment
+      layer: code
+
+  # MD5 Hash
+  - id: python-md5
+    patterns:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.new("md5", ...)
+      - pattern: hashlib.new('md5', ...)
+    message: "MD5 is cryptographically broken"
+    languages: [python]
+    severity: ERROR
+    metadata:
+      algorithm: MD5
+      usage: hash
+      layer: code
+      classically_weak: true
+
+  # SHA-1 Hash (non-HMAC)
+  - id: python-sha1
+    patterns:
+      - pattern: hashlib.sha1(...)
+      - pattern: hashlib.new("sha1", ...)
+      - pattern: hashlib.new('sha1', ...)
+    message: "SHA-1 is deprecated for cryptographic use"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: SHA-1
+      usage: hash
+      layer: code
+
+  # DSA Signature
+  - id: python-dsa
+    pattern: dsa.generate_private_key(...)
+    message: "DSA is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: DSA
+      usage: signature
+      layer: code
+
+  # Ed25519/EdDSA
+  - id: python-eddsa
+    patterns:
+      - pattern: ed25519.Ed25519PrivateKey.generate()
+      - pattern: ed448.Ed448PrivateKey.generate()
+    message: "EdDSA is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: EdDSA
+      usage: signature
+      layer: code
+
+  # X25519 Key Exchange
+  - id: python-x25519
+    pattern: x25519.X25519PrivateKey.generate()
+    message: "X25519 key exchange is quantum-vulnerable"
+    languages: [python]
+    severity: WARNING
+    metadata:
+      algorithm: X25519
+      usage: key_establishment
+      layer: code

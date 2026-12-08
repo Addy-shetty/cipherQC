@@ -1,0 +1,151 @@
+rules:
+  # RSA Cipher
+  - id: java-rsa-cipher
+    patterns:
+      - pattern: Cipher.getInstance("RSA")
+      - pattern: Cipher.getInstance("RSA/ECB/PKCS1Padding")
+      - pattern: Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding")
+      - pattern: Cipher.getInstance("RSA/ECB/OAEPWithSHA-1AndMGF1Padding")
+    message: "RSA encryption is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: key_establishment
+      layer: code
+
+  # RSA Key Generation
+  - id: java-rsa-keygen
+    pattern: KeyPairGenerator.getInstance("RSA")
+    message: "RSA key generation is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: key_establishment
+      layer: code
+
+  # EC Key Generation
+  - id: java-ec-keygen
+    pattern: KeyPairGenerator.getInstance("EC")
+    message: "EC key generation is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: EC
+      usage: key_establishment
+      layer: code
+
+  # RSA Signature
+  - id: java-rsa-signature
+    patterns:
+      - pattern: Signature.getInstance("SHA256withRSA")
+      - pattern: Signature.getInstance("SHA384withRSA")
+      - pattern: Signature.getInstance("SHA512withRSA")
+      - pattern: Signature.getInstance("SHA256withRSAandMGF1")
+    message: "RSA signatures are quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: RSA
+      usage: signature
+      layer: code
+
+  # ECDSA Signature
+  - id: java-ecdsa-signature
+    patterns:
+      - pattern: Signature.getInstance("SHA256withECDSA")
+      - pattern: Signature.getInstance("SHA384withECDSA")
+      - pattern: Signature.getInstance("SHA512withECDSA")
+    message: "ECDSA signatures are quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: ECDSA
+      usage: signature
+      layer: code
+
+  # ECDH Key Agreement
+  - id: java-ecdh
+    pattern: KeyAgreement.getInstance("ECDH")
+    message: "ECDH key agreement is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: ECDH
+      usage: key_establishment
+      layer: code
+
+  # DH Key Agreement
+  - id: java-dh
+    pattern: KeyAgreement.getInstance("DH")
+    message: "DH key agreement is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: DH
+      usage: key_establishment
+      layer: code
+
+  # DSA Key Generation
+  - id: java-dsa-keygen
+    pattern: KeyPairGenerator.getInstance("DSA")
+    message: "DSA is quantum-vulnerable"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: DSA
+      usage: signature
+      layer: code
+
+  # MD5 Hash
+  - id: java-md5
+    pattern: MessageDigest.getInstance("MD5")
+    message: "MD5 is cryptographically broken"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata:
+      algorithm: MD5
+      usage: hash
+      layer: code
+      classically_weak: true
+
+  # SHA-1 Hash
+  - id: java-sha1
+    pattern: MessageDigest.getInstance("SHA-1")
+    message: "SHA-1 is deprecated for cryptographic use"
+    languages: [java, kotlin]
+    severity: WARNING
+    metadata:
+      algorithm: SHA-1
+      usage: hash
+      layer: code
+
+  # DES/3DES
+  - id: java-des
+    patterns:
+      - pattern: Cipher.getInstance("DES")
+      - pattern: Cipher.getInstance("DESede")
+      - pattern: Cipher.getInstance("TripleDES")
+    message: "DES/3DES is deprecated"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata:
+      algorithm: DES
+      usage: encryption
+      layer: code
+      classically_weak: true
+
+  # RC4
+  - id: java-rc4
+    patterns:
+      - pattern: Cipher.getInstance("RC4")
+      - pattern: Cipher.getInstance("ARCFOUR")
+    message: "RC4 is broken"
+    languages: [java, kotlin]
+    severity: ERROR
+    metadata:
+      algorithm: RC4
+      usage: encryption
+      layer: code
+      classically_weak: true

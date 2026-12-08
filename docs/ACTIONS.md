@@ -4,7 +4,7 @@
 
 | Milestone | Status | Owner | Notes |
 |-----------|--------|-------|-------|
-| M0 Benchmark | todo | qa-engineer | First milestone |
+| M0 Benchmark | done | qa-engineer | 48 fixtures, scorer implemented |
 | M1 Detect MVP | todo | detection-engineer, backend-engineer | Depends on M0 |
 | M1b Design + Landing | doing | frontend-engineer | Parallel with M1 |
 | M2 Tier 1 + GitHub App | todo | fix-engineer, backend-engineer | Depends on M1 |
@@ -18,18 +18,18 @@
 
 | Task | Owner | Status | PR |
 |------|-------|--------|-----|
-| Create benchmark directory structure | qa-engineer | todo | |
-| Collect/create 30-50 labelled fixtures | qa-engineer | todo | |
-| Java fixtures (JCA, BouncyCastle) | qa-engineer | todo | |
-| Python fixtures (pyca/cryptography) | qa-engineer | todo | |
-| Go fixtures (crypto/*) | qa-engineer | todo | |
-| JS/TS fixtures (node:crypto, WebCrypto) | qa-engineer | todo | |
-| Config fixtures (nginx, sshd, java.security) | qa-engineer | todo | |
-| Terraform fixtures (AWS TLS policies) | qa-engineer | todo | |
-| Certificate fixtures (RSA, ECC, expired) | qa-engineer | todo | |
-| Write expected.json for each fixture | qa-engineer | todo | |
-| Implement benchmark scorer | qa-engineer | todo | |
-| Add `cipherqc bench` CLI command | backend-engineer | todo | |
+| Create benchmark directory structure | qa-engineer | done | |
+| Collect/create 30-50 labelled fixtures | qa-engineer | done | 48 fixtures |
+| Java fixtures (JCA, BouncyCastle) | qa-engineer | done | 13 fixtures |
+| Python fixtures (pyca/cryptography) | qa-engineer | done | 7 fixtures |
+| Go fixtures (crypto/*) | qa-engineer | done | 4 fixtures |
+| JS/TS fixtures (node:crypto, WebCrypto) | qa-engineer | done | 8 fixtures |
+| Config fixtures (nginx, sshd, java.security) | qa-engineer | done | 7 fixtures |
+| Terraform fixtures (AWS TLS policies) | qa-engineer | done | included in config |
+| Certificate fixtures (RSA, ECC, expired) | qa-engineer | done | 5 fixtures |
+| Write expected.json for each fixture | qa-engineer | done | |
+| Implement benchmark scorer | qa-engineer | done | benchmarks/scorer.py |
+| Add `cipherqc bench` CLI command | backend-engineer | done | cipherqc/cli/main.py |
 | CI job for benchmark regression | qa-engineer | todo | |
 
 ---

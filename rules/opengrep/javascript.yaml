@@ -1,0 +1,382 @@
+rules:
+  # =============================================================================
+  # RSA - Quantum Vulnerable (Node.js crypto)
+  # =============================================================================
+  - id: js-rsa-keygen-sync
+    message: "RSA key generation is quantum-vulnerable. Consider ML-KEM for key establishment."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPairSync('rsa', ...)
+      - pattern: crypto.generateKeyPairSync("rsa", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: key_establishment
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  - id: js-rsa-keygen-async
+    message: "RSA key generation is quantum-vulnerable. Consider ML-KEM for key establishment."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPair('rsa', ...)
+      - pattern: crypto.generateKeyPair("rsa", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: key_establishment
+      cwe: "CWE-327"
+
+  - id: js-rsa-sign
+    message: "RSA signing is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createSign('RSA-SHA256')
+      - pattern: crypto.createSign("RSA-SHA256")
+      - pattern: crypto.createSign('RSA-SHA384')
+      - pattern: crypto.createSign("RSA-SHA384")
+      - pattern: crypto.createSign('RSA-SHA512')
+      - pattern: crypto.createSign("RSA-SHA512")
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # ECDH - Quantum Vulnerable (Node.js crypto)
+  # =============================================================================
+  - id: js-ecdh-create
+    message: "ECDH key exchange is quantum-vulnerable. Consider ML-KEM or hybrid."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createECDH(...)
+      - pattern: crypto.createDiffieHellman(...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDH
+      usage: key_establishment
+      cwe: "CWE-327"
+      references:
+        - https://csrc.nist.gov/pubs/ir/8547/ipd
+
+  # =============================================================================
+  # ECDSA - Quantum Vulnerable (Node.js crypto)
+  # =============================================================================
+  - id: js-ecdsa-keygen-sync
+    message: "ECDSA key generation is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPairSync('ec', ...)
+      - pattern: crypto.generateKeyPairSync("ec", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-ecdsa-keygen-async
+    message: "ECDSA key generation is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPair('ec', ...)
+      - pattern: crypto.generateKeyPair("ec", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # EdDSA - Quantum Vulnerable (Node.js crypto)
+  # =============================================================================
+  - id: js-eddsa-keygen-sync
+    message: "EdDSA (Ed25519/Ed448) is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPairSync('ed25519', ...)
+      - pattern: crypto.generateKeyPairSync("ed25519", ...)
+      - pattern: crypto.generateKeyPairSync('ed448', ...)
+      - pattern: crypto.generateKeyPairSync("ed448", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: EdDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-eddsa-keygen-async
+    message: "EdDSA (Ed25519/Ed448) is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.generateKeyPair('ed25519', ...)
+      - pattern: crypto.generateKeyPair("ed25519", ...)
+      - pattern: crypto.generateKeyPair('ed448', ...)
+      - pattern: crypto.generateKeyPair("ed448", ...)
+    metadata:
+      category: quantum-vulnerable
+      algorithm: EdDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # MD5 - Classically Weak
+  # =============================================================================
+  - id: js-md5-hash
+    message: "MD5 is cryptographically broken. Use SHA-256 or stronger."
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createHash('md5')
+      - pattern: crypto.createHash("md5")
+    metadata:
+      category: classically-weak
+      algorithm: MD5
+      usage: hash
+      cwe: "CWE-328"
+      references:
+        - https://www.rfc-editor.org/rfc/rfc6151
+
+  # =============================================================================
+  # SHA-1 - Classically Weak (for signatures)
+  # =============================================================================
+  - id: js-sha1-hash
+    message: "SHA-1 is deprecated for digital signatures. Use SHA-256 or stronger."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createHash('sha1')
+      - pattern: crypto.createHash("sha1")
+    pattern-not-inside: |
+      crypto.createHmac(...)
+    metadata:
+      category: classically-weak
+      algorithm: SHA1
+      usage: hash
+      cwe: "CWE-328"
+
+  # =============================================================================
+  # WebCrypto - Quantum Vulnerable
+  # =============================================================================
+  - id: js-webcrypto-rsa
+    message: "WebCrypto RSA key generation is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: 'RSA-OAEP', ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: "RSA-OAEP", ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: 'RSA-PSS', ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: "RSA-PSS", ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: 'RSASSA-PKCS1-v1_5', ... },
+            ...
+          )
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: key_establishment
+      cwe: "CWE-327"
+
+  - id: js-webcrypto-ecdsa
+    message: "WebCrypto ECDSA key generation is quantum-vulnerable. Consider ML-DSA."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: 'ECDSA', ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: "ECDSA", ... },
+            ...
+          )
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-webcrypto-ecdh
+    message: "WebCrypto ECDH key exchange is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: 'ECDH', ... },
+            ...
+          )
+      - pattern: |
+          crypto.subtle.generateKey(
+            { name: "ECDH", ... },
+            ...
+          )
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDH
+      usage: key_establishment
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # jose Library - JWT Signing
+  # =============================================================================
+  - id: js-jose-rsa-sign
+    message: "JWT with RSA signature (RS256/RS384/RS512/PS*) is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'RS256', ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: "RS256", ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'RS384', ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'RS512', ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'PS256', ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'PS384', ... })
+      - pattern: |
+          new $JOSE.SignJWT(...)
+            .setProtectedHeader({ alg: 'PS512', ... })
+      - pattern: ".setProtectedHeader({ alg: 'RS256' })"
+      - pattern: '.setProtectedHeader({ alg: "RS256" })'
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-jose-ecdsa-sign
+    message: "JWT with ECDSA signature (ES256/ES384/ES512) is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: ".setProtectedHeader({ alg: 'ES256' })"
+      - pattern: '.setProtectedHeader({ alg: "ES256" })'
+      - pattern: ".setProtectedHeader({ alg: 'ES384' })"
+      - pattern: ".setProtectedHeader({ alg: 'ES512' })"
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-jose-eddsa-sign
+    message: "JWT with EdDSA signature is quantum-vulnerable. Consider ML-DSA when available."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: ".setProtectedHeader({ alg: 'EdDSA' })"
+      - pattern: '.setProtectedHeader({ alg: "EdDSA" })'
+    metadata:
+      category: quantum-vulnerable
+      algorithm: EdDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # jsonwebtoken Library - JWT Signing
+  # =============================================================================
+  - id: js-jsonwebtoken-rsa
+    message: "JWT with RSA signature is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: jwt.sign(..., { algorithm: 'RS256' })
+      - pattern: jwt.sign(..., { algorithm: "RS256" })
+      - pattern: jwt.sign(..., { algorithm: 'RS384' })
+      - pattern: jwt.sign(..., { algorithm: "RS384" })
+      - pattern: jwt.sign(..., { algorithm: 'RS512' })
+      - pattern: jwt.sign(..., { algorithm: "RS512" })
+      - pattern: jwt.sign(..., { algorithm: 'PS256' })
+      - pattern: jwt.sign(..., { algorithm: 'PS384' })
+      - pattern: jwt.sign(..., { algorithm: 'PS512' })
+    metadata:
+      category: quantum-vulnerable
+      algorithm: RSA
+      usage: signature
+      cwe: "CWE-327"
+
+  - id: js-jsonwebtoken-ecdsa
+    message: "JWT with ECDSA signature is quantum-vulnerable."
+    severity: WARNING
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: jwt.sign(..., { algorithm: 'ES256' })
+      - pattern: jwt.sign(..., { algorithm: "ES256" })
+      - pattern: jwt.sign(..., { algorithm: 'ES384' })
+      - pattern: jwt.sign(..., { algorithm: 'ES512' })
+    metadata:
+      category: quantum-vulnerable
+      algorithm: ECDSA
+      usage: signature
+      cwe: "CWE-327"
+
+  # =============================================================================
+  # DES/3DES - Classically Weak
+  # =============================================================================
+  - id: js-des-cipher
+    message: "DES/3DES is deprecated. Use AES-256-GCM."
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createCipheriv('des', ...)
+      - pattern: crypto.createCipheriv("des", ...)
+      - pattern: crypto.createCipheriv('des-ede3', ...)
+      - pattern: crypto.createCipheriv("des-ede3", ...)
+      - pattern: crypto.createCipheriv('des3', ...)
+    metadata:
+      category: classically-weak
+      algorithm: DES
+      usage: encryption
+      cwe: "CWE-327"
+
+  - id: js-rc4-cipher
+    message: "RC4 is broken. Use AES-256-GCM or ChaCha20-Poly1305."
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: crypto.createCipheriv('rc4', ...)
+      - pattern: crypto.createCipheriv("rc4", ...)
+    metadata:
+      category: classically-weak
+      algorithm: RC4
+      usage: encryption
+      cwe: "CWE-327"
+      references:
+        - https://www.rfc-editor.org/rfc/rfc7465
