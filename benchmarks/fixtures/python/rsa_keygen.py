@@ -1,6 +1,7 @@
 # DET-PY-001: RSA key generation
-from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives.asymmetric import rsa
+
 
 def generate_rsa_key():
     private_key = rsa.generate_private_key(
