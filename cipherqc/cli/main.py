@@ -57,19 +57,22 @@ def scan(
     import json as json_module
 
     from cipherqc.core.discover.scanner import scan as run_scan
+    from cipherqc.core.report.cbom import write_cbom
     from cipherqc.core.report.sarif import write_sarif
 
     if not path.exists():
         console.print(f"[red]Path not found:[/red] {path}")
         raise typer.Exit(1)
 
-    console.print(f"[bold]Scanning[/bold] {path.resolve()}")
-    console.print(f"Profile: [cyan]{profile}[/cyan]")
+    if not json_output:
+        console.print(f"[bold]Scanning[/bold] {path.resolve()}")
+        console.print(f"Profile: [cyan]{profile}[/cyan]")
 
     result = run_scan(path, profile=profile, exposure=exposure)
 
     if json_output:
-        console.print(json_module.dumps(result.to_dict(), indent=2))
+        print(json_module.dumps(result.to_dict(), indent=2))
+        return
     else:
         summary = result.summary
         total = summary.get("total_findings", 0)
@@ -101,22 +104,87 @@ def scan(
         console.print(f"[green]SARIF written to {sarif}[/green]")
 
     if cbom:
-        # ponytail: implement CBOM output (M1)
-        console.print(f"[yellow]CBOM output not yet implemented: {cbom}[/yellow]")
+        write_cbom(result, cbom)
+        console.print(f"[green]CBOM written to {cbom}[/green]")
 
 
 @app.command()
 def fix(
     path: Annotated[Path, typer.Argument(help="Path to fix")] = Path("."),
     tier: Annotated[int, typer.Option(help="Max fix tier (1-3)")] = 1,
-    dry_run: Annotated[bool, typer.Option(help="Show changes without applying")] = False,  # noqa: ARG001
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Show changes without applying")
+    ] = False,
+    create_pr: Annotated[bool, typer.Option("--pr", help="Create PR for fixes")] = False,
+    profile: Annotated[str, typer.Option(help="Policy profile")] = "nist-ir-8547",
 ) -> None:
     """Generate fixes for quantum-vulnerable cryptography."""
+    from cipherqc.core.discover.scanner import scan as run_scan
+    from cipherqc.core.fix.tier1 import can_tier1_fix, generate_fix
+    from cipherqc.core.verify.sandbox import verify_in_sandbox
+
+    if not path.exists():
+        console.print(f"[red]Path not found:[/red] {path}")
+        raise typer.Exit(1)
+
     console.print(f"[bold]Generating fixes[/bold] for {path.resolve()}")
     console.print(f"Max tier: [cyan]T{tier}[/cyan]")
 
-    # ponytail: implement fix pipeline (M2/M4)
-    console.print("[yellow]Fix not yet implemented - M2/M4 milestone[/yellow]")
+    # Scan first
+    console.print("[dim]Scanning for findings...[/dim]")
+    result = run_scan(path, profile=profile)
+
+    if not result.findings:
+        console.print("[green]No findings to fix.[/green]")
+        return
+
+    # Filter to Tier 1 fixable findings
+    tier1_findings = [f for f in result.findings if can_tier1_fix(f)]
+    console.print(
+        f"Found {len(tier1_findings)} Tier 1 fixable findings out of {len(result.findings)} total"
+    )
+
+    if not tier1_findings:
+        if tier >= 2:
+            console.print(
+                "[yellow]No Tier 1 fixes available. Tier 2 (LLM) not yet implemented.[/yellow]"
+            )
+        return
+
+    fixes_applied = 0
+    for finding in tier1_findings:
+        fix_result = generate_fix(finding, path)
+        if fix_result and fix_result.success:
+            console.print(f"\n[bold]Fix available:[/bold] {finding.asset.name}")
+            console.print(f"  File: [cyan]{fix_result.file_path}[/cyan]")
+            console.print(f"  Change: {fix_result.description}")
+
+            if dry_run:
+                console.print("[dim]  (dry run - not applying)[/dim]")
+            else:
+                # Verify in sandbox first
+                console.print("  [dim]Verifying fix...[/dim]")
+                verify_result = verify_in_sandbox(
+                    path, fix_result.file_path, fix_result.fixed, finding.algorithm
+                )
+
+                if verify_result.build_passed and verify_result.tests_passed:
+                    # Apply the fix
+                    fix_path = path / fix_result.file_path
+                    fix_path.write_text(fix_result.fixed)
+                    console.print("  [green]✓ Fix applied[/green]")
+                    fixes_applied += 1
+                else:
+                    console.print("  [red]✗ Verification failed, skipping[/red]")
+                    if verify_result.error:
+                        console.print(f"    {verify_result.error}")
+
+    console.print(f"\n[bold]Applied {fixes_applied} fixes[/bold]")
+
+    if create_pr and fixes_applied > 0:
+        console.print(
+            "[yellow]PR creation requires GitHub App setup. Use `gh pr create` manually.[/yellow]"
+        )
 
 
 @app.command()
@@ -176,13 +244,12 @@ def bench(
             recall_drop = baseline_recall - summary.recall
 
             if precision_drop > 0.02:
-                console.print(
-                    f"[red]FAIL: Precision dropped {precision_drop*100:.1f}% (threshold: 2%)[/red]"
-                )
+                pct = precision_drop * 100
+                console.print(f"[red]FAIL: Precision dropped {pct:.1f}% (threshold: 2%)[/red]")
                 raise typer.Exit(1)
             if recall_drop > 0.02:
                 console.print(
-                    f"[red]FAIL: Recall dropped {recall_drop*100:.1f}% (threshold: 2%)[/red]"
+                    f"[red]FAIL: Recall dropped {recall_drop * 100:.1f}% (threshold: 2%)[/red]"
                 )
                 raise typer.Exit(1)
 

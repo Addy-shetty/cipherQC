@@ -8,6 +8,9 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from cipherqc.core.discover.certs import scan_certs
+from cipherqc.core.discover.config import scan_configs
+from cipherqc.core.discover.deps import scan_deps
 from cipherqc.core.discover.opengrep import run_opengrep
 from cipherqc.core.model.findings import Finding
 from cipherqc.core.policy.loader import load_policy
@@ -61,9 +64,21 @@ def scan(
 
     all_findings: list[Finding] = []
 
-    # Run opengrep detection
+    # Run opengrep detection (code-level)
     opengrep_findings = run_opengrep(target, scan_id)
     all_findings.extend(opengrep_findings)
+
+    # Run config detection (nginx, sshd, java.security)
+    config_findings = scan_configs(target, scan_id)
+    all_findings.extend(config_findings)
+
+    # Run cert detection (PEM, DER, PKCS#12)
+    cert_findings = scan_certs(target, scan_id)
+    all_findings.extend(cert_findings)
+
+    # Run deps detection (package manifests)
+    deps_findings = scan_deps(target, scan_id)
+    all_findings.extend(deps_findings)
 
     # Load policy for deadline year
     policy_deadline_year = None

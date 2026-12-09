@@ -1,5 +1,6 @@
+import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
-import { Problem } from '@/components/Problem';
+import { Timeline } from '@/components/Timeline';
 import { HowItWorks } from '@/components/HowItWorks';
 import { WhoItsFor } from '@/components/WhoItsFor';
 import { Integrations } from '@/components/Integrations';
@@ -10,16 +11,19 @@ import { Footer } from '@/components/Footer';
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen">
-      <Hero />
-      <Problem />
-      <HowItWorks />
-      <WhoItsFor />
-      <Integrations />
-      <Compliance />
-      <Pricing />
-      <FAQ />
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Timeline />
+        <HowItWorks />
+        <WhoItsFor />
+        <Integrations />
+        <Compliance />
+        <Pricing />
+        <FAQ />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

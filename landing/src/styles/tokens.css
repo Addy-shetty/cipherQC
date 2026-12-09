@@ -1,100 +1,160 @@
-/* CipherQC Design System Tokens */
+/* CipherQC Design System — Shared tokens for landing + dashboard
+   Look: calm, dense, trustworthy security console
+   Reference: Linear, Vercel, Prowler, Wiz
+
+   Colors that must be told apart also differ in lightness, never hue alone.
+   Every status also has a text label or icon. */
 
 :root {
-  /* Colors - Light Mode */
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-tertiary: #f1f5f9;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748b;
-  --color-border: #e2e8f0;
+  /* ═══════════════════════════════════════════════════════════════
+     BACKGROUNDS
+     ═══════════════════════════════════════════════════════════════ */
+  --color-bg-primary: #0B1220;
+  --color-bg-secondary: #0F1829;
+  --color-bg-tertiary: #151F32;
+  --color-bg-elevated: #1A2538;
+  --color-bg-card: rgba(21, 31, 50, 0.6);
 
-  /* Status Colors */
-  --color-safe: #14b8a6;
-  --color-warning: #f97316;
-  --color-critical: #ef4444;
-  --color-high: #f59e0b;
-  --color-medium: #eab308;
-  --color-low: #22c55e;
+  /* ═══════════════════════════════════════════════════════════════
+     TEXT
+     ═══════════════════════════════════════════════════════════════ */
+  --color-text-primary: #F0F4F8;
+  --color-text-secondary: #94A3B8;
+  --color-text-tertiary: #64748B;
 
-  /* Accent */
-  --color-accent: #0ea5e9;
-  --color-accent-hover: #0284c7;
+  /* ═══════════════════════════════════════════════════════════════
+     BORDERS
+     ═══════════════════════════════════════════════════════════════ */
+  --color-border: rgba(148, 163, 184, 0.12);
+  --color-border-subtle: rgba(148, 163, 184, 0.06);
 
-  /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* ═══════════════════════════════════════════════════════════════
+     SEMANTIC COLORS
+     Teal: "quantum-safe / fixed" (used sparingly)
+     Orange: "needs a plan"
+     Red: Critical only
+     ═══════════════════════════════════════════════════════════════ */
+  --color-accent: #2DD4BF;
+  --color-accent-hover: #14B8A6;
+  --color-accent-muted: rgba(45, 212, 191, 0.12);
+
+  --color-warning: #F97316;
+  --color-warning-muted: rgba(249, 115, 22, 0.12);
+
+  --color-critical: #EF4444;
+  --color-critical-muted: rgba(239, 68, 68, 0.12);
+
+  /* Severity scale (lightness differs for accessibility) */
+  --color-safe: #2DD4BF;     /* Quantum-safe: L≈72 */
+  --color-low: #22C55E;      /* Low risk: L≈62 */
+  --color-medium: #EAB308;   /* Medium: L≈70 */
+  --color-high: #F97316;     /* High: L≈55 */
+  /* Critical uses --color-critical: L≈54 */
+
+  /* ═══════════════════════════════════════════════════════════════
+     TYPOGRAPHY
+     Landing: Space Grotesk display, Inter body
+     Dashboard: Inter throughout
+     Code: JetBrains Mono
+     Scale: 12 / 13 / 14 / 16 / 20 / 26 / 34 px
+     ═══════════════════════════════════════════════════════════════ */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Type Scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.875rem;
-  --text-lg: 1rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.625rem;
-  --text-3xl: 2.125rem;
+  /* Core type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.625rem;     /* 26px */
+  --text-2xl: 2.125rem;    /* 34px */
 
-  --leading-xs: 1rem;
-  --leading-sm: 1.125rem;
-  --leading-base: 1.25rem;
-  --leading-lg: 1.5rem;
-  --leading-xl: 1.75rem;
-  --leading-2xl: 2rem;
-  --leading-3xl: 2.5rem;
+  /* Landing-specific (larger for marketing) */
+  --text-hero: clamp(2.25rem, 5vw, 4rem);
+  --text-section: clamp(1.625rem, 4vw, 2.125rem);
+  --text-body: 1.0625rem;  /* 17px for readability */
 
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
 
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  /* ═══════════════════════════════════════════════════════════════
+     SPACING & LAYOUT
+     ═══════════════════════════════════════════════════════════════ */
+  --section-padding: clamp(6rem, 10vw, 8rem);
+  --container-max: 1200px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  /* ═══════════════════════════════════════════════════════════════
+     RADII
+     ═══════════════════════════════════════════════════════════════ */
+  --radius-sm: 0.25rem;    /* 4px */
+  --radius-md: 0.375rem;   /* 6px */
+  --radius-lg: 0.5rem;     /* 8px */
+  --radius-xl: 0.75rem;    /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
 
-  /* Motion */
-  --duration-fast: 100ms;
-  --duration-normal: 200ms;
-  --duration-slow: 300ms;
-  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  /* ═══════════════════════════════════════════════════════════════
+     SHADOWS
+     ═══════════════════════════════════════════════════════════════ */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 40px rgba(45, 212, 191, 0.1);
+
+  /* ═══════════════════════════════════════════════════════════════
+     TRANSITIONS
+     ═══════════════════════════════════════════════════════════════ */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
 }
 
-/* Dark Mode */
-.dark,
-[data-theme='dark'] {
-  --color-bg-primary: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-bg-tertiary: #334155;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-text-tertiary: #64748b;
-  --color-border: #334155;
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE
+   ═══════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8FAFC;
+  --color-bg-tertiary: #F1F5F9;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-card: rgba(255, 255, 255, 0.8);
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #94A3B8;
+
+  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border-subtle: rgba(15, 23, 42, 0.05);
+
+  /* Adjust accent for light background contrast */
+  --color-accent: #0D9488;
+  --color-accent-hover: #0F766E;
 }
 
-/* Prefers dark mode */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-bg-primary: #0f172a;
-    --color-bg-secondary: #1e293b;
-    --color-bg-tertiary: #334155;
-    --color-text-primary: #f8fafc;
-    --color-text-secondary: #94a3b8;
-    --color-text-tertiary: #64748b;
-    --color-border: #334155;
+/* ═══════════════════════════════════════════════════════════════
+   LANDING PAGE: Lattice pattern (nod to lattice-based cryptography)
+   ═══════════════════════════════════════════════════════════════ */
+.lattice-bg {
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 60%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
